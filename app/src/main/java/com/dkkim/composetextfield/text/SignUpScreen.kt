@@ -24,7 +24,7 @@ fun SignUpScreen(
     modifier: Modifier = Modifier,
     viewModel: SignUpViewModel = viewModel(factory = SignUpViewModel.FACTORY)
 ) {
-    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val userNameHasError by viewModel.userNameHasError.collectAsStateWithLifecycle()
 
     Column(
         modifier = modifier.fillMaxSize()
@@ -34,13 +34,20 @@ fun SignUpScreen(
     ) {
         OutlinedTextField(
             modifier = Modifier.fillMaxWidth(),
-            value = uiState.username,
+            value = viewModel.username,
             onValueChange = viewModel::updateUsername
         )
-        AnimatedVisibility(uiState.usernameInvalidation) {
+        AnimatedVisibility(userNameHasError) {
             Text(
                 modifier = Modifier.fillMaxWidth(),
                 text = "That username is already taken",
+                textAlign = TextAlign.End
+            )
+        }
+        AnimatedVisibility(viewModel.userNameHasLocalError) {
+            Text(
+                modifier = Modifier.fillMaxWidth(),
+                text = "Username must be at least 10 characters",
                 textAlign = TextAlign.End
             )
         }

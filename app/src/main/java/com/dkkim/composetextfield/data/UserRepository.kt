@@ -10,4 +10,8 @@ class UserRepository {
         delay(10L)
         return !userNameList.contains(username)
     }
+
+    fun isUsernameCorrect(username: String): Boolean {
+        return username.length >= 10
+    }
 }
